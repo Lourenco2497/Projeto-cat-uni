@@ -1,110 +1,90 @@
-﻿# Apoio à Gravidez
+# Apoio à Gravidez
 
-Aplicação web mobile-first para uma apresentação académica de acompanhamento na gravidez. Interface em português de Portugal, com cartões suaves, calendário, registo diário e uma comunidade fictícia. O brainstorming informa o produto; as decisões aprovadas pelo utilizador definem a implementação.
+Protótipo académico de acompanhamento na gravidez, em português de Portugal. A aplicação tem uma interface adaptada a telemóveis e permite explorar sugestões ilustrativas de movimento, registar sintomas e atividade diária e consultar a evolução dos registos.
 
-## Executar
+O projeto destina-se a demonstrações com **dados fictícios**. Os exercícios, os alertas e a avaliação aguardam validação clínica.
 
-Testado com Node.js 24.18.0. Usa Node 24 para executar também os testes nativos.
+## Executar localmente
+
+Instala o Node.js 24 e o npm. A aplicação corre inteiramente no navegador e dispensa variáveis de ambiente, chaves de API e base de dados.
+
+Na raiz do repositório, executa:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-No PowerShell, usa `npm.cmd` se a política de execução bloquear `npm.ps1`. A apresentação em execução nesta sessão usa http://127.0.0.1:5173/. Mantém o mesmo endereço: `localhost` e `127.0.0.1` têm armazenamento separado.
+Abre o endereço indicado pelo Vite, normalmente `http://localhost:5173`. No PowerShell, usa `npm.cmd` em vez de `npm` se a política de execução bloquear `npm.ps1`.
 
-```sh
-npm run typecheck
-npm run lint
-npm test
-npm run build
-npm run preview
-```
+Mantém o mesmo endereço e a mesma porta entre sessões. O navegador guarda dados separadamente para `localhost`, `127.0.0.1` e portas diferentes.
 
-O alojamento estático deve encaminhar rotas como `/calendar` para `index.html`. O ficheiro `vercel.json` configura esse fallback na Vercel; depois de publicar alterações à configuração, é necessário um novo deployment. Verifica abrindo `/calendar` diretamente e atualizando a página.
+## Como funciona
 
-## Direção visual
+Na página inicial podes criar um perfil com um nome e email fictícios, retomar o perfil guardado ou escolher **Explorar exemplo preenchido**. O exemplo abre diretamente em **Hoje** com 34 semanas e 2 dias de gravidez, 14 dias de histórico, favoritos e conversas fictícias. Um perfil novo começa com o histórico vazio e passa por uma avaliação inicial de cinco passos.
 
-O skill local `apple-design` orienta a revisão visual: corais e pêssegos mais luminosos, tipografia do sistema com maior hierarquia, navegação flutuante e cabeçalho translúcido. Os cartões de conteúdo continuam sólidos para preservar a leitura; os materiais têm alternativas opacas para transparência reduzida e contraste aumentado.
+| Área | Rota | O que podes fazer |
+| --- | --- | --- |
+| Entrada | `/auth` | Criar, retomar ou carregar um perfil de demonstração. |
+| Avaliação | `/onboarding` | Introduzir a idade gestacional, o historial, os sintomas e os objetivos, e escolher uma marcação simulada. |
+| Hoje | `/` | Consultar a sugestão do dia, abrir o guia ilustrado e marcar a conclusão. |
+| Calendário | `/calendar` | Consultar o histórico, guardar sintomas, dor, esforço e outros dados por dia, e simular o envio de um relatório. |
+| Evolução | `/stats` | Ver gráficos de dor, esforço e atividade a partir dos registos guardados. |
+| Aprender | `/articles` | Pesquisar temas e guardar favoritos. Os artigos estão em formato de rascunho e têm referências por completar. |
+| Comunidade e chat | `/community`, `/chat` | Ler histórias fictícias e explorar conversas com respostas automáticas locais. |
+| Perfil | `/profile` | Rever a avaliação, abrir o chat com a fisioterapeuta fictícia, simular o envio de um anexo, sair ou repor o exemplo. |
 
-Botões e navegação respondem à pressão sem atrasar a ação. A conclusão tem estado visual e `aria-pressed`; o modo de movimento reduzido elimina a escala. As janelas usam o diálogo nativo, apresentado junto à base no telemóvel. Não foram adicionadas dependências ou gestos personalizados.
+### Sugestões e registos diários
 
-A revisão visual passou build, typecheck, lint e os 24 testes existentes. Cinco pares principais de texto/fundo passaram 4,5:1 no cálculo de contraste. A inspeção desta revisão no browser está pendente: o runtime de controlo falhou ao iniciar nesta sessão. As verificações de browser descritas abaixo correspondem à versão anterior desta revisão visual.
+- A avaliação filtra o catálogo pelo trimestre e gera uma rotação semanal. As primeiras quatro opções de **Sintomatologia atual** suspendem as sugestões no protótipo. Uma avaliação por esclarecer também pode suspender a rotação.
+- O calendário permite guardar um registo por data, até ao dia atual. Se as sugestões estiverem suspensas ou houver um alerta no registo, continua a ser possível guardar sintomas. A marcação rápida de um exercício como concluído deixa por preencher as medições que não foram introduzidas.
+- A data atual segue o fuso horário `Europe/Lisbon`. Em **Evolução**, um valor registado de zero entra nos cálculos. As medições em falta ficam em branco no gráfico e são ignoradas nas médias.
 
-## Acesso e persistência
+### Dados locais e simulações
 
-A decisão aprovada foi acesso de demonstração com persistência local. Não há verificação de identidade, passwords, OAuth, Firebase ou backend próprio. Os botões permitem criar um perfil fictício, retomar o perfil guardado ou explorar o exemplo de 34 semanas + 2 dias.
+O perfil, a sessão, os registos, os favoritos e as conversas ficam no `localStorage`, sob a chave `catuni_maternal_demo_v2`. A aplicação valida os dados ao ler e tenta recuperar o formato anterior quando necessário. Se o armazenamento estiver indisponível, mostra um aviso e a sessão pode continuar em memória até recarregar a página.
 
-Um perfil novo começa sem histórico, favoritos ou mensagens. Sair preserva os dados; substituir o perfil ou repor o exemplo exige confirmação e substitui os dados atuais. Usa apenas dados fictícios.
+Existe um perfil de demonstração por origem no navegador. Sair preserva os dados, enquanto substituir o perfil ou repor o exemplo pede confirmação e substitui o conteúdo guardado. O acesso é simulado e os dados ficam no navegador onde foram introduzidos.
 
-O estado é guardado em `catuni_maternal_demo_v2`. A leitura valida perfis, datas, escalas, contagens, exercícios e mensagens; recupera o formato anterior quando possível. Carregar dados não escreve sobre a cópia antiga. Dados inválidos e falhas de armazenamento produzem um aviso; uma sessão pode continuar em memória. A recuperação pode exigir criar ou repor um perfil. Não há sincronização entre dispositivos ou separação segura de utilizadores.
+A marcação presencial ou via Microsoft Teams guarda a escolha, a data e a hora no perfil. O chat usa respostas predefinidas, o relatório mostra o último registo guardado para o dia selecionado e o anexo usa apenas o nome do ficheiro para confirmar a simulação. Estes fluxos decorrem no navegador.
 
-Firebase Auth passa a ser a alternativa se forem exigidas contas verificadas; Firestore só será necessário se também houver persistência por utilizador entre dispositivos. O catálogo de exercícios pode continuar estático.
+## Estrutura do projeto
 
-## Arquitetura e conteúdo
+A aplicação usa React, TypeScript, Vite e Tailwind CSS. O React Router gere a navegação. A página **Evolução** e os seus gráficos em Recharts são carregados quando se abre essa área.
 
-React, TypeScript, Vite, Tailwind, React Router, Lucide e Recharts foram reutilizados. Não foi acrescentada uma biblioteca de UI ou de estado. TypeScript foi alinhado com a versão suportada pelo lint; `typescript-eslint` permite verificar TS/TSX. O gráfico é carregado apenas ao abrir Evolução.
-
-| Ficheiro | Responsabilidade |
+| Caminho | Responsabilidade |
 | --- | --- |
-| `src/App.tsx` | Rotas, acesso de demo, avaliação e carregamento diferido de Evolução |
-| `src/store/AppContext.tsx`, `useApp.ts` | Perfil, sessão, registos, favoritos, conversa local e operações partilhadas |
-| `src/lib/persistence.ts` | Validação e recuperação do armazenamento |
-| `src/lib/dates.ts` | Hoje em Europe/Lisbon e aritmética de datas sem deslocamento de dia |
-| `src/lib/planGenerator.ts` | Rotação ilustrativa e estado sem sugestões |
-| `src/lib/statsCalculator.ts` | Estatísticas e gráficos derivados dos registos |
-| `src/components/layout/AppLayout.tsx` | Cabeçalho, cinco destinos móveis e barra lateral em desktop |
-| `src/components/ui/Dialog.tsx` | Diálogo nativo com foco, Escape e restituição do foco |
-| `src/data/exercises.ts` | Oito exercícios com IDs estáveis; sete elegíveis no terceiro trimestre |
-| `src/data/demoData.ts` | Perfil e 14 dias de histórico exclusivamente fictícios |
-| `src/data/articles.ts` | Seis estruturas editoriais com campos de referência pendentes |
-| `src/data/testimonials.ts`, `chatData.ts` | Histórias e mensagens fictícias |
-| `src/pages/` | Boas-vindas, avaliação, Hoje, Calendário, Evolução, Aprender, Comunidade, Chat e Perfil |
+| [`src/App.tsx`](src/App.tsx) | Define as rotas e encaminha para a entrada ou para a avaliação conforme o estado da sessão. |
+| [`src/pages/`](src/pages/) e [`src/components/`](src/components/) | Páginas, navegação, diálogos e guias ilustrados. |
+| [`src/store/`](src/store/) | Contexto React com o estado e operações partilhadas entre páginas. |
+| [`src/lib/persistence.ts`](src/lib/persistence.ts) | Validação e recuperação dos dados guardados. |
+| [`src/lib/planGenerator.ts`](src/lib/planGenerator.ts), [`dates.ts`](src/lib/dates.ts) e [`statsCalculator.ts`](src/lib/statsCalculator.ts) | Seleção de exercícios, operações com datas e cálculo de estatísticas. |
+| [`src/data/`](src/data/) | Catálogo de exercícios, dados de exemplo, artigos, histórias e respostas do chat. |
+| [`tests/`](tests/) | Testes nativos do Node para regras de domínio, persistência e operações do contexto. |
 
-Os formulários, filtros e diálogos usam estado local. O Context mantém apenas os dados partilhados. A seleção do dia é transitória; os registos são guardados por data.
+## Comandos
 
-A avaliação recolhe semanas + dias, tipo de gravidez, apresentação fetal, história obstétrica, notas opcionais sobre a gravidez atual e anteriores, atividade, sintomatologia atual e objetivos. As primeiras quatro condições da lista suspendem todas as sugestões. As restantes cinco não suspendem automaticamente. Estes campos e regras ilustram o fluxo; não formam um motor clínico validado. O registo de sintomas continua disponível. Perfis antigos com condições ou avaliação por esclarecer mantêm a suspensão até à revisão da avaliação.
+| Comando | Resultado |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento. |
+| `npm run typecheck` | Verifica os tipos TypeScript. |
+| `npm run lint` | Analisa o código com ESLint. |
+| `npm test` | Executa os testes automatizados. |
+| `npm run build` | Gera os ficheiros de produção em `dist/`. |
+| `npm run preview` | Serve localmente o resultado de `npm run build`. |
 
-O passo «Avaliação c/fisio» permite escolher uma marcação presencial ou online via Microsoft Teams, com data e hora guardadas no perfil. A marcação é simulada: não reserva consultas nem cria reuniões. O chat com fisioterapeuta usa uma conversa local separada, com respostas automáticas de uma profissional fictícia. No calendário, «Enviar relatório para o fisioterapeuta» apresenta o último registo guardado do dia e confirma um envio simulado. «Enviar anexo», em Exames e acompanhamento, abre o seletor de ficheiros e confirma a simulação; o conteúdo do ficheiro não é lido, enviado ou guardado.
+Para publicar, usa `npm run build` e serve a pasta `dist/` num alojamento estático. Os acessos diretos a rotas como `/calendar` precisam de encaminhamento para `index.html`. Na Vercel, esse encaminhamento está definido em [`vercel.json`](vercel.json). Depois de publicar, abre `/calendar` diretamente e recarrega a página para verificar o encaminhamento.
 
-Os guias mostram ilustrações e passos reais de navegação, com parâmetros de exemplo. Os vídeos aguardam conteúdo aprovado. Artigos não apresentam estudos ou resultados inventados.
+## Guião de demonstração
 
-Conclusão rápida não cria valores de dor, esforço, séries ou repetições. Um alerta registado suspende a conclusão; datas futuras não aceitam registos. Mudar a avaliação preserva as conclusões anteriores e os IDs do histórico; um exercício excluído não recebe um substituto nem um guia. Dor média ignora medições ausentes. Os gráficos usam períodos reais e deixam lacunas sem valores. Não atribuem alterações à eficácia do exercício.
+1. Escolhe **Explorar exemplo preenchido** e abre o guia em **Hoje**.
+2. Em **Calendário**, seleciona um dia, guarda um registo fictício e simula o envio do relatório. Recarrega a página e volta a selecionar o mesmo dia para confirmar que o registo ficou guardado.
+3. Em **Evolução**, consulta as medições e as conclusões registadas. Em **Aprender**, pesquisa um tema e guarda-o nos favoritos.
+4. Abre uma história em **Comunidade** e envia uma mensagem fictícia no chat para ver a resposta automática.
+5. Em **Perfil**, abre a avaliação e testa a suspensão das sugestões com uma das primeiras quatro opções de **Sintomatologia atual**. Volta ao calendário para confirmar que ainda podes registar sintomas. Repõe o exemplo no fim da demonstração.
 
-As respostas do chat são automáticas e locais. Os temporizadores pendentes são cancelados ao sair, substituir o perfil, repor o exemplo ou concluir a avaliação.
+## Conteúdo por concluir
 
-## Guião de apresentação
-
-1. Abrir a aplicação e escolher **Explorar exemplo preenchido**. Se já existir um perfil, confirmar a substituição.
-2. Em **Hoje**, apresentar 34 semanas + 2 dias, os últimos sete dias e o movimento ilustrativo.
-3. Abrir o guia, percorrer passos e fechar com Escape.
-4. Em **Calendário**, navegar entre meses, escolher um dia, registar uma medida e guardar. Recarregar e voltar ao mesmo dia para mostrar persistência.
-5. Abrir **Evolução** e relacionar valores e gráficos com os registos.
-6. Em **Aprender**, pesquisar, guardar um tema e abrir o rascunho. Mostrar a indicação de fontes pendentes.
-7. Em **Comunidade**, abrir uma história fictícia e uma conversa; enviar apenas uma mensagem fictícia e mostrar a resposta automática.
-8. Em **Perfil**, mostrar a avaliação, a edição e a proposta de acompanhamento/exames.
-9. Para demonstrar o estado suspenso, editar a avaliação e selecionar uma das primeiras quatro opções de Sintomatologia atual. Mostrar o registo diário disponível sem conclusão de exercício.
-10. Repor o exemplo em Perfil antes da apresentação seguinte.
-
-Para mostrar o estado vazio, sair e criar um perfil fictício novo. Para apresentar sem internet, testar previamente todas as páginas com o servidor local disponível. Não existe instalação offline/PWA nem promessa de carregamento inicial offline.
-
-## Verificação e limites
-
-29 testes nativos cobrem a suspensão pelas primeiras quatro condições, as restantes condições, persistência e validação das notas/marcações, conversa com fisioterapeuta, exclusões e seleção, catálogos limitado/vazio, intervalos estatísticos, medições ausentes, lacunas no gráfico, datas em Lisboa, recuperação do formato antigo, armazenamento corrompido, validação de campos e identidade histórica dos exercícios.
-
-Typecheck, lint TS/TSX e build passam. O pacote inicial de produção ficou perto de 349 kB antes de gzip; Recharts está num pacote separado. A atualização específica de `source-map-js` para 1.2.2 corrigiu o alerta identificado no [aviso do mantenedor](https://github.com/7rulnik/source-map-js/releases/tag/v1.2.2); a auditoria posterior não reportou vulnerabilidades conhecidas.
-
-Verificação manual no browser Chromium ligado: perfil novo e exemplo, avaliação e edição, acesso protegido, logout/refresh/retoma, meses e datas futuras, gravação e valores zero, alertas e conclusão rápida, histórico vazio, pesquisa e favoritos persistentes, histórias, guia com Escape/foco, conversa simulada e confirmação de substituição. Calendário e Perfil não tiveram overflow horizontal a 320, 375, 390, 430 e 1280 px; Evolução foi inspecionada a 320 px. O histórico de consola inspecionado não apresentou erros da aplicação.
-
-Limites da verificação: zoom nativo a 200%, iOS/Safari físico, teclado móvel real e comportamento de safe areas em hardware não foram verificados. Os atalhos de zoom não alteraram a escala do browser integrado. Testes dos comandos reais do contexto, com relógio controlado, verificam respostas simuladas, cancelamento após sair/criar/repor perfil e continuidade em memória quando a escrita local falha; a corrida de 1,5 s não foi reproduzida separadamente no browser.
-
-## Pendências do cliente
-
-- Catálogo final, exclusões, progressões, tempos, repetições, séries e precauções com validação clínica.
-- Critérios e texto dos alertas; os limiares atuais são convenções do protótipo.
-- Vídeos aprovados e direitos de utilização dos materiais.
-- Fontes bibliográficas, resumos revistos e DOI/URLs de referência.
-- Marca e assets finais; consentimento e moderação se a comunidade passar a usar pessoas reais.
-- Decisão sobre exames, contas reais, sincronização, alojamento e operação.
-
-Ponytail full e find-skills orientaram o trabalho. Foram reutilizados os skills disponíveis de frontend, segurança, implementação incremental, testes e browser; o skill PDF instalado no workspace serviu para rever o briefing. O plano aprovado e a lista de execução estão em `tasks/` (pasta local ignorada pelo Git).
+- Validação clínica do catálogo, dos parâmetros dos exercícios e dos critérios e textos dos alertas.
+- Aprovação dos vídeos e confirmação dos direitos de utilização dos materiais.
+- Revisão dos artigos e inclusão de referências bibliográficas.
