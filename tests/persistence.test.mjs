@@ -51,4 +51,6 @@ test('assessment boundaries reject invalid fields and flags stay flagged', () =>
   assert.equal(normalizeProfile({ ...DEFAULT_DEMO_USER, gestationalDays: 7 }), null);
   assert.equal(normalizeProfile({ ...DEFAULT_DEMO_USER, previousBirths: -1 }), null);
   assert.equal(normalizeProfile({ ...DEFAULT_DEMO_USER, clinicalFlags: ['Restrição'], safetyScreening: 'clear' }).safetyScreening, 'flagged');
+  assert.equal(normalizeProfile({ ...DEFAULT_DEMO_USER, clinicalFlags: ['Rotura prematura de membranas'], safetyScreening: 'clear' }).safetyScreening, 'flagged');
+  assert.equal(normalizeProfile({ ...DEFAULT_DEMO_USER, clinicalFlags: ['Anemia sintomática'], safetyScreening: 'clear' }).safetyScreening, 'clear');
 });

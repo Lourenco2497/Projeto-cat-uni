@@ -3,25 +3,34 @@ import assert from 'node:assert/strict';
 import { generatePersonalizedPlan } from '../src/lib/planGenerator.ts';
 import { calculateStats } from '../src/lib/statsCalculator.ts';
 import { EXERCISES } from '../src/data/exercises.ts';
+import { CONTRAINDICATIONS, CURRENT_SYMPTOMS } from '../src/data/currentSymptoms.ts';
 
 const profile = { week: 34, isFirstPregnancy: true, previousActivityLevel: 'light', complaints: [], clinicalFlags: [], goals: [], safetyScreening: 'clear' };
 const log = (date, extra = {}) => ({ date, completed: true, exerciseId: 'ex-1', symptoms: [], contractions: 'nenhuma', actualReps: null, actualSets: null, painLevel: null, difficultyLevel: null, loggedAt: '2026-10-08T12:00:00Z', ...extra });
 
-test('each of the first four current conditions suspends all suggestions', () => {
-  for (const condition of ['Rotura prematura de membranas', 'Placenta prévia após 28 semanas', 'Pré-eclâmpsia/hipertensão gestacional grave', 'Colo do útero curto']) {
-    const plan = generatePersonalizedPlan({ ...profile, complaints: [condition] });
+test('each of the first four contraindications suspends all suggestions', () => {
+  for (const condition of CONTRAINDICATIONS.slice(0, 4)) {
+    const plan = generatePersonalizedPlan({ ...profile, clinicalFlags: [condition] });
     assert.deepEqual(plan.recommendedDailyExercises, [], condition);
     assert.ok(plan.clinicalSafetyAlert, condition);
   }
 });
 
-test('the remaining current conditions do not automatically suspend suggestions', () => {
-  for (const condition of ['Sangramento vaginal inexplicado', 'Anemia sintomática *', 'Arritmias maternas *', 'Obesidade ou baixo peso sem acompanhamento *', 'Restrição crescimento intra-uterino *']) {
-    assert.equal(generatePersonalizedPlan({ ...profile, complaints: [condition] }).recommendedDailyExercises.length, 7, condition);
+test('the remaining contraindications do not automatically suspend suggestions', () => {
+  for (const condition of CONTRAINDICATIONS.slice(4)) {
+    assert.equal(generatePersonalizedPlan({ ...profile, clinicalFlags: [condition] }).recommendedDailyExercises.length, 7, condition);
   }
 });
 
-test('contraindications suspend every exercise recommendation', () => {
+test('current symptoms keep suggestions active and prioritize matching exercises', () => {
+  for (const symptom of CURRENT_SYMPTOMS) {
+    assert.equal(generatePersonalizedPlan({ ...profile, complaints: [symptom] }).recommendedDailyExercises.length, 7, symptom);
+  }
+  assert.equal(generatePersonalizedPlan({ ...profile, complaints: ['Dor na lombar ou dor ciática'] }).recommendedDailyExercises[0].exerciseId, 'ex-4');
+  assert.equal(generatePersonalizedPlan({ ...profile, complaints: ['Pernas pesadas e inchadas, formigueiro, tonturas e/ou náuseas ao deitar'] }).recommendedDailyExercises[0].exerciseId, 'ex-7');
+});
+
+test('unlisted contraindications suspend every exercise recommendation', () => {
   const plan = generatePersonalizedPlan({ ...profile, clinicalFlags: ['sangramento'] });
   assert.equal(plan.recommendedDailyExercises.length, 0);
   assert.ok(plan.clinicalSafetyAlert);

@@ -21,12 +21,12 @@ Mantém o mesmo endereço e a mesma porta entre sessões. O navegador guarda dad
 
 ## Como funciona
 
-Na página inicial podes criar um perfil com um nome e email fictícios, retomar o perfil guardado ou escolher **Explorar exemplo preenchido**. O exemplo abre diretamente em **Hoje** com 34 semanas e 2 dias de gravidez, 14 dias de histórico, favoritos e conversas fictícias. Um perfil novo começa com o histórico vazio e passa por uma avaliação inicial de cinco passos.
+Na página inicial podes criar um perfil com um nome e email fictícios, retomar o perfil guardado ou escolher **Explorar exemplo preenchido**. O exemplo abre diretamente em **Hoje** com 34 semanas e 2 dias de gravidez, 14 dias de histórico, favoritos e conversas fictícias. Um perfil novo começa com o histórico vazio e passa por uma avaliação inicial de seis passos.
 
 | Área | Rota | O que podes fazer |
 | --- | --- | --- |
 | Entrada | `/auth` | Criar, retomar ou carregar um perfil de demonstração. |
-| Avaliação | `/onboarding` | Introduzir a idade gestacional, o historial, os sintomas e os objetivos, e escolher uma marcação simulada. |
+| Avaliação | `/onboarding` | Introduzir a idade gestacional, o historial, as contraindicações, os sintomas e os objetivos, e escolher uma marcação simulada. |
 | Hoje | `/` | Consultar a sugestão do dia, abrir o guia ilustrado e marcar a conclusão. |
 | Calendário | `/calendar` | Consultar o histórico, guardar sintomas, dor, esforço e outros dados por dia, e simular o envio de um relatório. |
 | Evolução | `/stats` | Ver gráficos de dor, esforço e atividade a partir dos registos guardados. |
@@ -36,7 +36,7 @@ Na página inicial podes criar um perfil com um nome e email fictícios, retomar
 
 ### Sugestões e registos diários
 
-- A avaliação filtra o catálogo pelo trimestre e gera uma rotação semanal. As primeiras quatro opções de **Sintomatologia atual** suspendem as sugestões no protótipo. Uma avaliação por esclarecer também pode suspender a rotação.
+- A avaliação filtra o catálogo pelo trimestre e gera uma rotação semanal. As primeiras quatro opções de **Contraindicações** suspendem as sugestões no protótipo. Uma avaliação por esclarecer também pode suspender a rotação.
 - O calendário permite guardar um registo por data, até ao dia atual. Se as sugestões estiverem suspensas ou houver um alerta no registo, continua a ser possível guardar sintomas. A marcação rápida de um exercício como concluído deixa por preencher as medições que não foram introduzidas.
 - A data atual segue o fuso horário `Europe/Lisbon`. Em **Evolução**, um valor registado de zero entra nos cálculos. As medições em falta ficam em branco no gráfico e são ignoradas nas médias.
 
@@ -81,7 +81,7 @@ Para publicar, usa `npm run build` e serve a pasta `dist/` num alojamento estát
 2. Em **Calendário**, seleciona um dia, guarda um registo fictício e simula o envio do relatório. Recarrega a página e volta a selecionar o mesmo dia para confirmar que o registo ficou guardado.
 3. Em **Evolução**, consulta as medições e as conclusões registadas. Em **Aprender**, pesquisa um tema e guarda-o nos favoritos.
 4. Abre uma história em **Comunidade** e envia uma mensagem fictícia no chat para ver a resposta automática.
-5. Em **Perfil**, abre a avaliação e testa a suspensão das sugestões com uma das primeiras quatro opções de **Sintomatologia atual**. Volta ao calendário para confirmar que ainda podes registar sintomas. Repõe o exemplo no fim da demonstração.
+5. Em **Perfil**, abre a avaliação e testa a suspensão das sugestões com uma das primeiras quatro opções de **Contraindicações**. Volta ao calendário para confirmar que ainda podes registar sintomas. Repõe o exemplo no fim da demonstração.
 
 ## Conteúdo por concluir
 

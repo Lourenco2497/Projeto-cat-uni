@@ -2,6 +2,7 @@
 import { EXERCISES } from '../data/exercises';
 import { ARTICLES } from '../data/articles';
 import { CHAT_ROOMS } from '../data/chatData';
+import { hasSuspendingContraindication } from '../data/currentSymptoms';
 import { trimesterFor, validDate } from './dates';
 
 export const STORAGE_KEY = 'catuni_maternal_demo_v2';
@@ -37,7 +38,7 @@ export function normalizeProfile(value: unknown): UserProfile | null {
     isFirstPregnancy: value.isFirstPregnancy, previousActivityLevel: value.previousActivityLevel as UserProfile['previousActivityLevel'],
     complaints: value.complaints, clinicalFlags: value.clinicalFlags, goals: value.goals, previousBirths: Number(births),
     pregnancyType: pregnancyType as UserProfile['pregnancyType'], fetalPresentation: fetalPresentation as UserProfile['fetalPresentation'],
-    safetyScreening: value.clinicalFlags.length ? 'flagged' : safetyScreening as UserProfile['safetyScreening'],
+    safetyScreening: hasSuspendingContraindication(value.clinicalFlags) ? 'flagged' : safetyScreening as UserProfile['safetyScreening'],
     perinealAwareness: perinealAwareness as UserProfile['perinealAwareness'],
     currentPregnancyNotes: value.currentPregnancyNotes as string | undefined,
     previousPregnancyNotes: value.isFirstPregnancy ? undefined : value.previousPregnancyNotes as string | undefined,

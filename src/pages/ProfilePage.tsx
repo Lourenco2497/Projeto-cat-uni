@@ -21,7 +21,7 @@ export function ProfilePage() {
         <div><dt>Atividade anterior</dt><dd className="muted">{{ sedentary: 'Pouco movimento', light: 'Leve', moderate: 'Moderada', high: 'Frequente' }[user.previousActivityLevel]}</dd></div>
         <div><dt>Aspetos importantes nesta gravidez</dt><dd className="muted">{user.currentPregnancyNotes || 'Não preenchido'}</dd></div>
         {!user.isFirstPregnancy && <div><dt>Aspetos importantes nas gravidezes anteriores</dt><dd className="muted">{user.previousPregnancyNotes || 'Não preenchido'}</dd></div>}
-        <div><dt>Condições reportadas</dt><dd className="muted">{user.clinicalFlags.join(', ') || 'Nenhuma selecionada'}</dd></div>
+        <div><dt>Contraindicações</dt><dd className="muted">{user.clinicalFlags.join(', ') || 'Nenhuma selecionada'}</dd></div>
         <div><dt>Objetivos de acompanhamento</dt><dd className="muted">{user.goals.join(', ') || 'Nenhum selecionado'}</dd></div>
       </dl></details>
       <Link className="secondary" to="/onboarding">Editar a avaliação <ArrowUpRight size={18} /></Link>
