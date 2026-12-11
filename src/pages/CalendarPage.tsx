@@ -17,6 +17,7 @@ export function CalendarPage() {
   const offset = (dateValue(first).getUTCDay() + 6) % 7;
   const length = new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)), 0)).getUTCDate();
   const exercise = getExerciseForDate(selected);
+  const recommendation = exercise ? activePlan.recommendedExercises.find(item => item.exercise.id === exercise.id) : undefined;
   const recorded = EXERCISES.find(e => e.id === workoutLogs[selected]?.exerciseId);
   function move(delta: number) {
     const next = dateValue(first);
@@ -29,7 +30,7 @@ export function CalendarPage() {
       <div className="split"><span className="small muted">Verde: exercício concluído</span><button className="text-button" onClick={() => { select(today); setMonth(today.slice(0, 7)); }}>Ir para hoje</button></div>
     </section><div className="stack"><section className="card soft stack"><div className="split"><p className="eyebrow">{formatDate(selected)}</p>{workoutLogs[selected]?.completed && <span className="pill green"><Check size={14} /> Concluído</span>}</div><h2>{exercise ? exercise.name : recorded ? 'Registo anterior: ' + recorded.name : 'Dia de acompanhamento'}</h2><p className="small muted">{exercise ? 'Sugestão ilustrativa · ' + exercise.durationMinutes + ' min de exemplo' : activePlan.clinicalSafetyAlert || 'Sem exercício disponível para esta data.'}</p>{exercise && <button className="secondary" onClick={() => setGuide(true)}>Ver guia ilustrado <ArrowUpRight size={18} /></button>}</section>
       <DailyRecord key={selected} date={selected} exercise={exercise} />
-    </div></div><DemonstrationModal exercise={exercise} isOpen={guide} onClose={() => setGuide(false)} /></div>;
+    </div></div><DemonstrationModal exercise={exercise} isOpen={guide} onClose={() => setGuide(false)} conditionalWarnings={recommendation?.conditionalWarnings} matchedSymptoms={recommendation?.matchedSymptoms} /></div>;
 }
 function DailyRecord({ date, exercise }: { date: string; exercise: Exercise | null }) {
   const { workoutLogs, todayDateStr, saveWorkoutLog, activePlan } = useApp();

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { todayKey, addDays, validDate } from '../src/lib/dates.ts';
 import { normalizeProfile, normalizeLog, loadDemo, STORAGE_KEY } from '../src/lib/persistence.ts';
-import { DEFAULT_DEMO_USER } from '../src/data/demoData.ts';
+import { DEFAULT_DEMO_USER, generateDemoWorkoutLogs } from '../src/data/demoData.ts';
 
 const storage = entries => ({ getItem: key => entries[key] ?? null });
 test('pregnancy notes and simulated appointments survive profile normalization', () => {
@@ -30,11 +30,17 @@ test('legacy profile defaults do not silently clear safety screening', () => {
   assert.equal(normalizeProfile(legacy).safetyScreening, 'unknown');
   assert.equal(normalizeProfile({ ...legacy, week: '34' }), null);
 });
-test('invalid log counts and mismatched dates are rejected; zero survives', () => {
-  const log = { date: '2026-10-08', completed: false, exerciseId: 'ex-1', symptoms: [], contractions: 'nenhuma', painLevel: null, difficultyLevel: null, actualReps: 0, actualSets: 0, loggedAt: '2026-10-08T12:00:00Z' };
+test('invalid log counts and mismatched dates are rejected; zero and long exercise IDs survive', () => {
+  const log = { date: '2026-10-08', completed: false, exerciseId: 'respiracao-diafragmatica-relaxamento-perineal', symptoms: [], contractions: 'nenhuma', painLevel: null, difficultyLevel: null, actualReps: 0, actualSets: 0, loggedAt: '2026-10-08T12:00:00Z' };
   assert.equal(normalizeLog(log, log.date).actualReps, 0);
   assert.equal(normalizeLog({ ...log, actualSets: -1 }, log.date), null);
   assert.equal(normalizeLog(log, '2026-10-07'), null);
+});
+test('demo workout logs pass persistence validation', () => {
+  const logs = generateDemoWorkoutLogs();
+  for (const [date, entry] of Object.entries(logs)) {
+    assert.ok(normalizeLog(entry, date), date);
+  }
 });
 test('corrupted or inaccessible storage recovers without pretending it saved', () => {
   assert.ok(loadDemo(storage({ [STORAGE_KEY]: '{broken' })).notice);

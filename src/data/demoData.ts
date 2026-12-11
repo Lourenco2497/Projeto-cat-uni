@@ -28,20 +28,20 @@ export function generateDemoWorkoutLogs(): Record<string, WorkoutLog> {
 
   // Dados dos últimos 14 dias (mostra dor a descer de 6 para 2-3)
   const pastDaysData = [
-    { offset: 13, exId: 'ex-4', completed: true, pain: 6, diff: 5, symptoms: ['dor lombar', 'tensão'], contr: 'nenhuma' as const, reps: 8, sets: 2 },
-    { offset: 12, exId: 'ex-1', completed: true, pain: 6, diff: 4, symptoms: ['cansaço'], contr: 'nenhuma' as const, reps: 10, sets: 2 },
-    { offset: 11, exId: 'ex-3', completed: true, pain: 5, diff: 4, symptoms: ['dor lombar'], contr: 'nenhuma' as const, reps: 10, sets: 2 },
-    { offset: 10, exId: 'ex-2', completed: false, pain: 5, diff: 5, symptoms: ['fadiga'], contr: 'nenhuma' as const, reps: 0, sets: 0 },
-    { offset: 9, exId: 'ex-7', completed: true, pain: 5, diff: 3, symptoms: ['pernas pesadas'], contr: 'nenhuma' as const, reps: 15, sets: 1 },
-    { offset: 8, exId: 'ex-4', completed: true, pain: 4, diff: 4, symptoms: ['dor lombar ligeira'], contr: 'nenhuma' as const, reps: 8, sets: 2 },
-    { offset: 7, exId: 'ex-8', completed: true, pain: 4, diff: 4, symptoms: [], contr: 'nenhuma' as const, reps: 8, sets: 2 },
-    { offset: 6, exId: 'ex-3', completed: true, pain: 4, diff: 3, symptoms: ['rigidez matinal'], contr: 'nenhuma' as const, reps: 10, sets: 2 },
-    { offset: 5, exId: 'ex-1', completed: true, pain: 3, diff: 3, symptoms: [], contr: 'nenhuma' as const, reps: 12, sets: 2 },
-    { offset: 4, exId: 'ex-2', completed: true, pain: 3, diff: 3, symptoms: [], contr: 'nenhuma' as const, reps: 8, sets: 2 },
-    { offset: 3, exId: 'ex-6', completed: true, pain: 3, diff: 4, symptoms: ['fadiga ligeira'], contr: 'nenhuma' as const, reps: 8, sets: 2 },
-    { offset: 2, exId: 'ex-4', completed: true, pain: 2, diff: 3, symptoms: [], contr: 'nenhuma' as const, reps: 10, sets: 2 },
-    { offset: 1, exId: 'ex-3', completed: true, pain: 2, diff: 3, symptoms: [], contr: 'nenhuma' as const, reps: 10, sets: 2 },
-    { offset: 0, exId: 'ex-2', completed: false, pain: 2, diff: 3, symptoms: [], contr: 'nenhuma' as const, reps: 8, sets: 2 }, // Hoje (pendente)
+    { offset: 13, exId: 'cat-cow', completed: true, pain: 6, diff: 5, symptoms: ['dor lombar', 'tensão'], contr: 'nenhuma' as const, reps: 8, sets: 2 },
+    { offset: 12, exId: 'respiracao-diafragmatica-relaxamento-perineal', completed: true, pain: 6, diff: 4, symptoms: ['cansaço'], contr: 'nenhuma' as const, reps: 10, sets: 2 },
+    { offset: 11, exId: 'circulos-na-bola', completed: true, pain: 5, diff: 4, symptoms: ['dor lombar'], contr: 'nenhuma' as const, reps: 10, sets: 2 },
+    { offset: 10, exId: 'contracoes-pavimento-pelvico-kegel', completed: false, pain: 5, diff: 5, symptoms: ['fadiga'], contr: 'nenhuma' as const, reps: 0, sets: 0 },
+    { offset: 9, exId: 'caminhada-ligeira', completed: true, pain: 5, diff: 3, symptoms: ['pernas pesadas'], contr: 'nenhuma' as const, reps: 15, sets: 1 },
+    { offset: 8, exId: 'cat-cow', completed: true, pain: 4, diff: 4, symptoms: ['dor lombar ligeira'], contr: 'nenhuma' as const, reps: 8, sets: 2 },
+    { offset: 7, exId: 'alongamento-lateral-tronco', completed: true, pain: 4, diff: 4, symptoms: [], contr: 'nenhuma' as const, reps: 8, sets: 2 },
+    { offset: 6, exId: 'basculacao-pelvica', completed: true, pain: 4, diff: 3, symptoms: ['rigidez matinal'], contr: 'nenhuma' as const, reps: 10, sets: 2 },
+    { offset: 5, exId: 'respiracao-costal-lateral', completed: true, pain: 3, diff: 3, symptoms: [], contr: 'nenhuma' as const, reps: 12, sets: 2 },
+    { offset: 4, exId: 'contracoes-pavimento-pelvico-kegel', completed: true, pain: 3, diff: 3, symptoms: [], contr: 'nenhuma' as const, reps: 8, sets: 2 },
+    { offset: 3, exId: 'contracoes-isometricas-adutores', completed: true, pain: 3, diff: 4, symptoms: ['fadiga ligeira'], contr: 'nenhuma' as const, reps: 8, sets: 2 },
+    { offset: 2, exId: 'cat-cow', completed: true, pain: 2, diff: 3, symptoms: [], contr: 'nenhuma' as const, reps: 10, sets: 2 },
+    { offset: 1, exId: 'circulos-na-bola', completed: true, pain: 2, diff: 3, symptoms: [], contr: 'nenhuma' as const, reps: 10, sets: 2 },
+    { offset: 0, exId: 'contracoes-pavimento-pelvico-kegel', completed: false, pain: 2, diff: 3, symptoms: [], contr: 'nenhuma' as const, reps: 8, sets: 2 }, // Hoje (pendente)
   ];
 
   pastDaysData.forEach(item => {

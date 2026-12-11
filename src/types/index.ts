@@ -29,22 +29,112 @@ export interface UserProfile {
   planId: string;
 }
 
+export type ExerciseId =
+  | 'contracoes-isometricas-adutores'
+  | 'ponte-bilateral'
+  | 'cat-cow'
+  | 'basculacao-pelvica'
+  | 'mobilizacao-pelvica-4-apoios'
+  | 'alongamento-piriforme-adaptado'
+  | 'circulos-na-bola'
+  | 'respiracao-costal-lateral'
+  | 'rotacao-toracica-sentada'
+  | 'alongamento-lateral-tronco'
+  | 'ball-shoulder-stretch'
+  | '4-apoios-almofadas-respiracao'
+  | 'flexao-plantar-dorsiflexao-sentada'
+  | 'circulos-tornozelos-sentada'
+  | 'caminhada-ligeira'
+  | 'respiracao-diafragmatica-relaxamento-perineal'
+  | 'contracoes-pavimento-pelvico-kegel'
+  | 'contracoes-rapidas-pavimento-pelvico';
+
+export interface ExerciseVideoMetadata {
+  url?: string;
+  videoId?: string;
+  provider?: 'youtube' | 'vimeo' | 'cloudflare' | 'custom';
+  thumbnailUrl?: string;
+  durationSeconds?: number;
+  status: 'pending' | 'ready';
+}
+
+export interface ExerciseReference {
+  source: string;
+  url: string;
+}
+
 export interface Exercise {
-  id: string;
+  id: ExerciseId;
   name: string;
+  tableName: string;
   category: 'Pavimento Pélvico' | 'Mobilidade' | 'Força Suave' | 'Respiração' | 'Postura';
   durationMinutes: number;
   suggestedReps: string;
   suggestedSets: string;
   difficultyLevel: 'Muito Suave' | 'Suave' | 'Moderado';
   suitableTrimesters: Trimester[];
+  objective: string;
+  benefits: string[];
   targetAreas: string[];
+  startingPosition: string;
   shortDescription: string;
   detailedInstructions: string[];
   breathingFocus: string;
+  commonErrors: string[];
+  executionTips: string[];
   safetyCaution: string;
+  specificContraindications: string[];
+  clinicalUncertaintyNote?: string;
+  adaptations: string[];
   illustrationKey: 'breathing' | 'pelvic_floor' | 'pilates_ball' | 'cat_camel' | 'glute_bridge' | 'supported_squat' | 'walking' | 'chest_stretch';
-  videoDemoUrl: string;
+  video?: ExerciseVideoMetadata;
+  references: ExerciseReference[];
+}
+
+export interface RecommendedExerciseRule {
+  exerciseId: ExerciseId;
+  conditionalNote?: string;
+}
+
+export interface AvoidedExerciseRule {
+  exerciseId?: ExerciseId;
+  name: string;
+  condition?: string;
+  severity: 'avoid' | 'conditional_caution';
+}
+
+export interface SymptomExerciseRule {
+  symptom: string;
+  recommended: RecommendedExerciseRule[];
+  avoided: AvoidedExerciseRule[];
+  clinicalJustification: string;
+}
+
+export interface RecommendedExerciseItem {
+  exercise: Exercise;
+  matchedSymptoms: string[];
+  conditionalWarnings: string[];
+}
+
+export interface AvoidedExerciseItem {
+  exerciseId?: ExerciseId;
+  name: string;
+  symptoms: string[];
+  conditions: string[];
+  severity: 'avoid' | 'conditional_caution';
+}
+
+export interface ClinicalJustificationItem {
+  symptom: string;
+  justification: string;
+}
+
+export interface SymptomSelectionResult {
+  recommendedExercises: RecommendedExerciseItem[];
+  excludedExerciseIds: ExerciseId[];
+  avoidedExercises: AvoidedExerciseItem[];
+  clinicalJustifications: ClinicalJustificationItem[];
+  matchedSymptoms: string[];
 }
 
 export interface WorkoutLog {

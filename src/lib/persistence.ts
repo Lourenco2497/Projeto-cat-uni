@@ -49,7 +49,7 @@ export function normalizeProfile(value: unknown): UserProfile | null {
 }
 export function normalizeLog(value: unknown, key: string): WorkoutLog | null {
   if (!record(value) || !validDate(key) || value.date !== key || typeof value.completed !== 'boolean' || !strings(value.symptoms) ||
-      !['nenhuma', 'ocasionais', 'regulares'].includes(String(value.contractions)) || !text(value.exerciseId, 40) ||
+      !['nenhuma', 'ocasionais', 'regulares'].includes(String(value.contractions)) || !text(value.exerciseId, 80) ||
       value.exerciseId !== '' && !EXERCISES.some(e => e.id === value.exerciseId) ||
       !optionalNumber(value.painLevel, 10) || !optionalNumber(value.difficultyLevel, 10) ||
       !optionalNumber(value.actualReps, 1000) || !optionalNumber(value.actualSets, 100) ||

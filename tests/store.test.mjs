@@ -106,3 +106,24 @@ test('physiotherapist chat replies in its own conversation and survives reload',
   assert.deepEqual(reloaded.data.chatMessages['room-fisio'], messages);
 });
 
+test('onboarding symptoms persist across reload and drive activePlan exclusions', t => {
+  const { api, saved } = captureStore(t);
+  const selectedSymptoms = [
+    'Dor na lombar ou dor ciática',
+    'Pernas pesadas e inchadas, formigueiro, tonturas e/ou náuseas ao deitar',
+  ];
+  assert.equal(api.completeOnboarding({ ...DEFAULT_DEMO_USER, complaints: selectedSymptoms }), true);
+  const rawSaved = saved();
+  assert.deepEqual(rawSaved.user.complaints, selectedSymptoms);
+
+  const reloaded = loadDemo({ getItem: key => key === STORAGE_KEY ? JSON.stringify(rawSaved) : null });
+  assert.deepEqual(reloaded.data.user.complaints, selectedSymptoms);
+
+  const plan = generatePersonalizedPlan(reloaded.data.user);
+  const ids = plan.recommendedExercises.map(item => item.exercise.id);
+  assert.equal(ids.includes('ponte-bilateral'), false);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(ids.includes('cat-cow'));
+  assert.ok(ids.includes('flexao-plantar-dorsiflexao-sentada'));
+});
+
