@@ -73,7 +73,7 @@ A aplicação usa React, TypeScript, Vite e Tailwind CSS. O React Router gere a 
 | `npm run build` | Gera os ficheiros de produção em `dist/`. |
 | `npm run preview` | Serve localmente o resultado de `npm run build`. |
 
-Para publicar, usa `npm run build` e serve a pasta `dist/` num alojamento estático. Os acessos diretos a rotas como `/calendar` precisam de encaminhamento para `index.html`. Na Vercel, esse encaminhamento está definido em [`vercel.json`](vercel.json). Depois de publicar, abre `/calendar` diretamente e recarrega a página para verificar o encaminhamento.
+Para publicar, usa `npm run build` e serve a pasta `dist/` no **Cloudflare Pages** (o fallback SPA para `index.html` em rotas como `/calendar` é automático quando não existe `404.html` em `dist/`). O workflow [`.github/workflows/deploy-cloudflare-pages.yml`](.github/workflows/deploy-cloudflare-pages.yml) executa `typecheck`, `lint`, `test`, `build` e publica em `main` a cada `push` (requer os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no GitHub, e opcionalmente a variável `CLOUDFLARE_PAGES_PROJECT`). Depois de publicar, abre `/calendar` diretamente e recarrega a página para verificar o encaminhamento.
 
 ## Guião de demonstração
 
