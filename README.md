@@ -37,7 +37,7 @@ Na página inicial podes criar um perfil com um nome e email fictícios, retomar
 ### Sugestões e registos diários
 
 - A avaliação filtra o catálogo de 18 exercícios pelos sintomas selecionados e aplica todas as restrições aplicáveis (excluindo exercícios a evitar mesmo quando combinados com outros sintomas). As primeiras quatro opções de **Contraindicações** suspendem todas as sugestões no protótipo. Uma avaliação por esclarecer também pode suspender a rotação.
-- O calendário permite guardar um registo por data, até ao dia atual. Se as sugestões estiverem suspensas ou houver um alerta no registo, continua a ser possível guardar sintomas. A marcação rápida de um exercício como concluído deixa por preencher as medições que não foram introduzidas.
+- O calendário permite guardar um registo por data até ao dia atual. Se as sugestões estiverem suspensas ou houver um alerta no registo, continua a ser possível guardar sintomas. A marcação rápida de um exercício como concluído deixa por preencher as medições que não foram introduzidas.
 - A data atual segue o fuso horário `Europe/Lisbon`. Em **Evolução**, um valor registado de zero entra nos cálculos. As medições em falta ficam em branco no gráfico e são ignoradas nas médias.
 
 ### Dados locais e simulações
